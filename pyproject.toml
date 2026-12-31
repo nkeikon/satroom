@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "satroom"
-version = "0.1.0"
+version = "0.1.1"
 description = "Where Landsat, Sentinel, NISAR, SWOT and the ISS are right now, and when they last captured a place and will next, in the terminal"
 readme = "README.md"
 license = { text = "Apache-2.0" }

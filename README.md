@@ -1,5 +1,10 @@
 # satroom
 
+[![PyPI version](https://img.shields.io/pypi/v/satroom)](https://pypi.org/project/satroom/)
+[![Python versions](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fnkeikon%2Fsatroom%2Fmain%2Fpyproject.toml)](https://pypi.org/project/satroom/)
+[![Downloads per month](https://img.shields.io/pypi/dm/satroom)](https://pypistats.org/packages/satroom)
+[![License](https://img.shields.io/pypi/l/satroom)](https://github.com/nkeikon/satroom/blob/main/LICENSE)
+
 **Where are the satellites right now, and when do they capture your place?**
 A small satellite control room in the terminal, with a nod to The Matrix. Watch ten Earth-observing satellites on a map,
 or type a place name to see its last and next capture.
