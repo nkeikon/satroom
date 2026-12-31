@@ -58,7 +58,7 @@ def _emit(now):
     return {"until": max(s[1] for s in scenes), "scenes": [s for s in scenes if s[1] > now]}
 
 
-def get_plans(hours=12):
+def get_plans(hours=24):
     """The saved plans, renewed if they are more than `hours` old. If one can't be renewed, its old copy stays."""
     now = time.time()
     saved = load("plans.json")

@@ -105,8 +105,8 @@ To follow any satellite in the terminal:
 ## What is sent where
 
 Place names go to Open-Meteo to find their coordinates. Coordinates go to the catalogs below to search for captures.
-Nothing else is sent. Plans are kept on your computer for 12 hours and orbits for 6, so that the services aren't asked
-again and again.
+Nothing else is sent. To avoid asking these free services for the same thing on every run, satroom saves two downloads
+on your computer and reuses them: the ECOSTRESS and EMIT schedules for 24 hours, and the satellites' orbits for 6 hours.
 
 ## Credits
 
