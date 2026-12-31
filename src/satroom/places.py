@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import List, Optional
 
-from .common import DATA, Job, Problem, fetch_json, km_between
+from .common import DATA, Job, Problem, fetch_json, km_between, printable
 
 
 @lru_cache(None)
@@ -167,6 +167,7 @@ def find_place(text):
     if not hits:
         shown = text if len(text) <= 60 else text[:60] + "..."
         raise Problem(f'No place found called "{shown}". Try coordinates, such as: 37.8 -122.27')
+    hits = [{k: printable(v) if isinstance(v, str) else v for k, v in h.items()} for h in hits]
     hit, rest = hits[0], hits[1:]
     name, state, country = hit["name"], hit.get("admin1"), hit.get("country")
     others = []

@@ -1,5 +1,6 @@
 """Small things that everything else uses. All times are seconds since 1970, all distances km."""
 import gzip
+import io
 import json
 import math
 import os
@@ -23,6 +24,7 @@ MIN = 60
 HOUR = 60 * MIN
 DAY = 24 * HOUR
 DATA = Path(__file__).parent / "data"
+BIGGEST = 50_000_000  # bytes in one answer. The largest real one, the EMIT forecast, is about 10 million.
 
 _context = ssl.create_default_context()
 _context.load_verify_locations(certifi.where())
@@ -44,9 +46,13 @@ def _fetch(request, timeout, service, again=True):
     """again: try a second time if there was no connection, since that is often over in a moment"""
     try:
         with urllib.request.urlopen(request, timeout=timeout, context=_context) as answer:
-            raw = answer.read()
-            if answer.headers.get("Content-Encoding") == "gzip":
-                raw = gzip.decompress(raw)
+            raw = answer.read(BIGGEST + 1)
+            if len(raw) < min(int(answer.headers.get("Content-Length") or 0), BIGGEST):
+                raise OSError("cut short")  # with a size, read() doesn't notice this by itself
+            if answer.headers.get("Content-Encoding") == "gzip" and len(raw) <= BIGGEST:
+                raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read(BIGGEST + 1)
+            if len(raw) > BIGGEST:
+                raise Problem(f"{service} sent too much")
             return raw.decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         raise Problem(f"{service} answered {e.code}") from None
@@ -67,6 +73,11 @@ def fetch_json(url, **options):
     if not isinstance(answer, dict):
         raise Problem(f"{options.get('service', 'Service')} unreadable")
     return answer
+
+
+def printable(text):
+    """Without control characters, which could give the terminal commands"""
+    return "".join(c if c.isprintable() else " " if c.isspace() else "" for c in text)
 
 
 def parse_time(text):
@@ -127,10 +138,12 @@ def cache_folder():
 
 
 def load(name):
+    """Always a dictionary, empty if there is nothing usable"""
     try:
-        return json.loads((cache_folder() / name).read_text("utf-8"))
+        saved = json.loads((cache_folder() / name).read_text("utf-8"))
     except (OSError, ValueError):
         return {}
+    return saved if isinstance(saved, dict) else {}
 
 
 def save(name, value):

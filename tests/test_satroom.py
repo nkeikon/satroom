@@ -1,5 +1,9 @@
 """Runs without the internet: python -m pytest, or python tests/test_satroom.py"""
+import gzip
+import io
 import re
+import tempfile
+from pathlib import Path
 
 import satroom.places as places
 from satroom.catalog import Pass, _gather, predict, sun_height
@@ -240,7 +244,7 @@ def test_second_try():
 
     class Answer:
         headers = {}
-        read = staticmethod(lambda: b'{"fine": 1}')
+        read = staticmethod(lambda size: b'{"fine": 1}')
         __enter__ = lambda self: self
         __exit__ = lambda *_: None
 
@@ -269,6 +273,57 @@ def test_second_try():
         assert message() == "It took too long" and len(calls) == 1
     finally:
         common.urllib.request.urlopen, common.time.sleep = real, pause
+
+
+def test_answers_have_a_size_limit():
+    real, pause, most = common.urllib.request.urlopen, common.time.sleep, common.BIGGEST
+
+    def message(body, **headers):
+        class Answer(io.BytesIO):
+            pass
+        Answer.headers = {k.replace("_", "-"): v for k, v in headers.items()}
+        common.urllib.request.urlopen = lambda *a, **k: Answer(body)
+        try:
+            return common.fetch("https://example.com", service="It")
+        except common.Problem as e:
+            return str(e)
+
+    try:
+        common.time.sleep, common.BIGGEST = lambda _: None, 1000
+        assert message(b"a" * 1000) == message(gzip.compress(b"a" * 1000), Content_Encoding="gzip") == "a" * 1000
+        assert message(b"a" * 1001) == message(b"a" * 1001, Content_Length="5000") == "It sent too much"
+        assert message(gzip.compress(b"a" * 100000), Content_Encoding="gzip") == "It sent too much"
+        assert message(b"a" * 10, Content_Length="20") == "It unreachable"
+    finally:
+        common.urllib.request.urlopen, common.time.sleep, common.BIGGEST = real, pause, most
+
+
+def test_place_names_cannot_command_the_terminal():
+    bad = "\x1b]52;c;aGk=\x07\x9b2J"
+    town = dict(name="Springfield" + bad, admin1="Ohio" + bad, country="United\u00a0States" + bad, country_code="US",
+                population=90000, latitude=1, longitude=2, timezone="America/New_York" + bad)
+    real = places.fetch_json
+    places.fetch_json = lambda *a, **k: {"results": [town, {**town, "admin1": "Iowa" + bad}]}
+    try:
+        spot = places.find_place("Springfield" + bad)
+    finally:
+        places.fetch_json = real
+    assert all(text.isprintable() for text in (*spot.names, spot.short, spot.also(200))) and "Iowa" in spot.also(200)
+    assert common.printable("京都 São\u00a0Paulo") == "京都 São Paulo"
+
+
+def test_strange_saved_files_are_ignored():
+    real = common.cache_folder
+    with tempfile.TemporaryDirectory() as folder:
+        common.cache_folder = lambda: Path(folder)
+        try:
+            for text in ("[]", "null", "5", '"text"', "{", ""):
+                (Path(folder) / "orbit-1.json").write_text(text, "utf-8")
+                assert common.load("orbit-1.json") == {}, text
+            common.save("orbit-1.json", {"got": 1})
+            assert common.load("orbit-1.json") == {"got": 1}
+        finally:
+            common.cache_folder = real
 
 
 def test_keys():
