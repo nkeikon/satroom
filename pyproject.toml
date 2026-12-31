@@ -14,14 +14,31 @@ authors = [
 requires-python = ">=3.9"
 keywords = ["satellite", "earth observation", "remote sensing", "overpass", "landsat", "sentinel", "terminal"]
 
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+
 dependencies = [
   "sgp4",
   "certifi",
   "tzdata; sys_platform == 'win32'"
 ]
 
+[project.urls]
+Homepage = "https://github.com/nkeikon/satroom"
+Issues = "https://github.com/nkeikon/satroom/issues"
+
 [project.scripts]
 satroom = "satroom.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/satroom"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["*.gif", ".github"]
+core-metadata-version = "2.4"

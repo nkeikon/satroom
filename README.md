@@ -7,7 +7,7 @@ or type a place name to see its last and next capture.
 A hobby project, made for fun.
 
 <p align="center">
-  <img src="satroom_all.gif" width="98%">
+  <img src="https://raw.githubusercontent.com/nkeikon/satroom/main/satroom_all.gif" width="98%">
 </p>
 
 Landsat 8/9, Sentinel-1, Sentinel-2, NISAR, SWOT, ECOSTRESS, EMIT and GEDI. No account or API key needed.
@@ -43,11 +43,11 @@ satroom Tokyo --still          # no animation
 ```
 
 <p align="center">
-  <img src="satroom_place.gif" width="98%">
+  <img src="https://raw.githubusercontent.com/nkeikon/satroom/main/satroom_place.gif" width="98%">
 </p>
 
 <p align="center">
-  <img src="satroom_sat.gif" width="98%">
+  <img src="https://raw.githubusercontent.com/nkeikon/satroom/main/satroom_sat.gif" width="98%">
 </p>
 
 **On the map,** ◆ is where a satellite is now, and the arrow shows where it's heading. The map opens with the last 10
