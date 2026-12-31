@@ -1,0 +1,55 @@
+name: Windows
+
+on:
+  push:
+    paths: ["src/**", "tests/**", "pyproject.toml", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - name: Tests
+        run: python tests/test_satroom.py
+        env:
+          PYTHONUTF8: "1"
+      - name: As plain text
+        if: always()
+        shell: cmd
+        run: |
+          satroom --version || exit /b 1
+          satroom > out.txt || exit /b 1
+          type out.txt
+          satroom Tokyo || exit /b 1
+          tzutil /s "Pacific Standard Time"
+          satroom --sat "Landsat 9" || exit /b 1
+          satroom 37.8 -122.27 || exit /b 1
+          satroom 37.8 -122.27 --details || exit /b 1
+      - name: In a terminal, with keys
+        if: always()
+        run: |
+          pip install -q pywinpty pyte
+          python tests/windows_screen.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens-${{ matrix.python }}
+          path: screens
+          retention-days: 5

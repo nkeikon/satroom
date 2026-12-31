@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "satroom"
+version = "0.1.0"
+description = "Where Landsat, Sentinel, NISAR, SWOT and the ISS are right now, and when they last captured a place and will next, in the terminal"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Keiko Nomura" }
+]
+requires-python = ">=3.9"
+keywords = ["satellite", "earth observation", "remote sensing", "overpass", "landsat", "sentinel", "terminal"]
+
+dependencies = [
+  "sgp4",
+  "certifi",
+  "tzdata; sys_platform == 'win32'"
+]
+
+[project.scripts]
+satroom = "satroom.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/satroom"]
