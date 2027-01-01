@@ -93,6 +93,15 @@ is recording.
 
 Found a problem or have an idea? [Open an issue](https://github.com/nkeikon/satroom/issues).
 
+## How it works
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nkeikon/satroom/main/docs/overview.png" width="98%" alt="A place name goes to Open-Meteo, then to the public catalogs and recording plans, and becomes the last and next capture. For satellites, orbits from CelesTrak give their positions, shown on a globe or a world map.">
+</p>
+
+Green boxes are online services. The [detailed diagrams](https://github.com/nkeikon/satroom/blob/main/docs/how-it-works.md)
+show every step, how the next dates are worked out, and what happens when a service doesn't answer.
+
 ## Similar tools
 
 To plan captures of an area:
