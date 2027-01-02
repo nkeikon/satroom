@@ -2,7 +2,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/satroom)](https://pypi.org/project/satroom/)
 [![Python versions](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fnkeikon%2Fsatroom%2Fmain%2Fpyproject.toml)](https://pypi.org/project/satroom/)
-[![Downloads per month](https://img.shields.io/pypi/dm/satroom)](https://pypistats.org/packages/satroom)
+[![Downloads](https://static.pepy.tech/badge/satroom)](https://pepy.tech/project/satroom)
 [![License](https://img.shields.io/pypi/l/satroom)](https://github.com/nkeikon/satroom/blob/main/LICENSE)
 
 **Where are the satellites right now, and when do they capture your place?**
