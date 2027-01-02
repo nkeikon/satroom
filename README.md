@@ -63,6 +63,11 @@ EMIT and GEDI.
 
 The place search knows cities, towns and villages. For mountains, parks or lakes, use coordinates.
 
+Each place is checked as a single point, not as a whole area. For a name, that is the point
+[Open-Meteo](https://open-meteo.com) gives, from [GeoNames](https://www.geonames.org) data, usually somewhere central.
+A capture that covers only another part of a large city may not be counted. To check a specific spot, use its
+coordinates.
+
 The Earth needs a window of at least 80 x 24 characters, and is larger from 100 columns. In smaller windows, when the
 output goes to a file or another program, or with `NO_COLOR` set, you get plain text. It works over SSH.
 
