@@ -6,8 +6,8 @@
 [![License](https://img.shields.io/pypi/l/satroom)](https://github.com/nkeikon/satroom/blob/main/LICENSE)
 
 **Where are the satellites right now, and when do they capture your place?**
-A small satellite control room in the terminal, with a nod to The Matrix. Watch ten Earth-observing satellites on a map,
-or type a place name to see its last and next capture.
+A small satellite control room in the terminal, with a nod to The Matrix. Watch nine Earth-observing satellites and the
+ISS on a map, or type a place name to see its last and next capture.
 
 A hobby project, made for fun.
 
@@ -156,7 +156,8 @@ Contains modified Copernicus Sentinel data 2026. Landsat data courtesy of the U.
 **Look**
 - [cosmo-tui](https://github.com/irahulstomar/cosmo-tui) inspired the dotted map
 
-Designed by Keiko Nomura and built with [Claude Code](https://claude.com/claude-code).
+Designed by Keiko Nomura, who chose the missions (9 satellites and 3 sensors on the ISS) and what the tool does, and
+coded by [Claude Code](https://claude.com/claude-code).
 
 This is a personal project, not an official product of any space agency or other organization.
 
